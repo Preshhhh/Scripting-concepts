@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .error { color: red; font-size: 12px; }
+        input { display: block; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <form id="myEmailForm">
+        <input type="text" id="name" placeholder="Name">
+        <span id="nameErr" class="error"></span>
+
+        <input type="text" id="email" placeholder="Email">
+        <span id="emailErr" class="error"></span>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        document.getElementById('myEmailForm').onsubmit = function(e) {
+            let name = document.getElementById('name').value;
+            let email = document.getElementById('email').value;
+            let pass = true;
+
+            // Simple Name Check
+            if (name === "") {
+                document.getElementById('nameErr').innerText = "Name is required";
+                pass = false;
+            } else {
+                document.getElementById('nameErr').innerText = "";
+            }
+
+            // Simple Email Check
+            if (!email.includes("@")) {
+                document.getElementById('emailErr').innerText = "Invalid email";
+                pass = false;
+            } else {
+                document.getElementById('emailErr').innerText = "";
+            }
+
+            if (!pass) e.preventDefault(); // Stop form if errors exist
+        };
+    </script>
+
+</body>
+</html>

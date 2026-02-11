@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+    <form id="simpleForm">
+        <input type="text" id="userInput" placeholder="Enter text">
+        <p id="msg" style="color:red"></p>
+        <button type="submit">Check</button>
+    </form>
+
+    <script>
+        document.getElementById('simpleForm').onsubmit = function(e) {
+            e.preventDefault(); // Stop page reload
+            let val = document.getElementById('userInput').value;
+            let msg = document.getElementById('msg');
+
+            try {
+                if(val === "") throw "Field is empty!";
+                if(val.length < 5) throw "Too short (min 5 characters)";
+                
+                // If no errors were thrown, this runs:
+                msg.style.color = "green";
+                msg.innerText = "Validation passed!";
+            } 
+            catch(err) {
+                // This runs only if a 'throw' happened
+                msg.style.color = "red";
+                msg.innerText = "Exception: " + err;
+            }
+        };
+    </script>
+
+</body>
+</html>
