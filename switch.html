@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Travel Transport Checker</title>
+</head>
+<body>
+
+<h2>Select Transport Type</h2>
+<input type="text" id="transport" placeholder="Enter Flight / Train / Bus">
+<button onclick="runProgram()">Check</button>
+
+<h3 id="result"></h3>
+
+<script>
+
+class TravelOption {
+    constructor(destination, price, transport) {
+        this.destination = destination;
+        this.price = price;
+        this.transport = transport;
+    }
+
+    checkTransport(userChoice) {
+
+        switch (userChoice.toLowerCase()) {
+
+            case "flight":
+                return this.transport === "Flight"
+                    ? this.destination + " available by Flight " + this.price
+                    : "";
+
+            case "train":
+                return this.transport === "Train"
+                    ? this.destination + " available by Train " + this.price
+                    : "";
+
+            case "bus":
+                return this.transport === "Bus"
+                    ? this.destination + " available by Bus " + this.price
+                    : "";
+
+            default:
+                return "Invalid transport choice!";
+        }
+    }
+}
+
+function runProgram() {
+
+    let choiceInput = document.getElementById("transport").value;
+
+    let trips = [
+        new TravelOption("Goa", 5000, "Train"),
+        new TravelOption("Ladakh", 12000, "Flight"),
+        new TravelOption("Mumbai", 4000, "Bus"),
+        new TravelOption("Kerala", 15000, "Flight")
+    ];
+
+    let output = "";
+
+    for (let i = 0; i < trips.length; i++) {
+        let result = trips[i].checkTransport(choiceInput);
+
+        if (result !== "") {
+            output += result + "<br>";
+        }
+    }
+
+    if (output === "") {
+        output = "No destinations available for selected transport.";
+    }
+
+    document.getElementById("result").innerHTML = output;
+}
+
+</script>
+
+</body>
+</html>

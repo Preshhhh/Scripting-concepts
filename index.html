@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Travel Budget Checker</title>
+</head>
+<body>
+
+    <h2>Enter Your Budget </h2>
+    <input type="number" id="budget" placeholder="Enter budget">
+    <button onclick="runProgram()">Check Travel Options</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+
+        // Function (Condition inside)
+        function checkAffordable(price, budget) {
+            if (price <= budget) {   // Condition
+                return "Affordable";
+            } else {
+                return "Too Expensive";
+            }
+        }
+
+        // Class
+        class TravelOption {
+            constructor(destination, price) {
+                this.destination = destination;
+                this.price = price;
+            }
+
+            getResult(budget) {
+                return this.destination + " (" + this.price + ") - " +
+                       checkAffordable(this.price, budget);
+            }
+        }
+
+        function runProgram() {
+
+            let budgetValue = document.getElementById("budget").value;
+            let budget = Number(budgetValue);
+
+            let travelOptions = [];   // Array
+
+            // Loop
+            let destinations = [
+                new TravelOption("Goa", 5000),
+                new TravelOption("Kedarnath", 12000),
+                new TravelOption("Ujjain", 4000)
+            ];
+
+            for (let i = 0; i < destinations.length; i++) {
+                travelOptions.push(destinations[i]);  // Object added to array
+            }
+
+            let output = "";
+
+            for (let i = 0; i < travelOptions.length; i++) {
+                output += travelOptions[i].getResult(budget) + "<br>";
+            }
+
+            document.getElementById("result").innerHTML = output;
+        }
+
+    </script>
+
+</body>
+</html>
